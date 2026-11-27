@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 const links = [["Lounge", "/lounge"], ["Club", "/club"], ["Events", "/events"], ["Restaurant", "/restaurant"]];
 
@@ -43,11 +44,11 @@ export default function Navbar() {
         </Link>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           {links.map(([label, href]) => <Link className={pathname === href ? "is-active" : ""} href={href} key={label} onClick={() => setMenuOpen(false)}>{label}</Link>)}
-          <Link className="nav-cta" href="/book" onClick={() => setMenuOpen(false)}>Book now <span>↗</span></Link>
+          <Link className="nav-cta" href="/book" onClick={() => setMenuOpen(false)}>Book now <ArrowUpRight size={12} aria-hidden="true" /></Link>
         </div>
         <div className="nav-actions">
-          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${light ? "dark" : "light"} mode`}><span className="theme-icon">{light ? "☾" : "☼"}</span></button>
-          <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}><span /><span /></button>
+          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${light ? "dark" : "light"} mode`}>{light ? <Moon size={20} aria-hidden="true" /> : <Sun size={20} aria-hidden="true" />}</button>
+          <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button>
         </div>
       </nav>
     </header>
