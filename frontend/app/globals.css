@@ -146,6 +146,16 @@ footer { display:flex; align-items:center; justify-content:space-between; paddin
 .spaces-section.is-visible, .experiences-section.is-visible, .statement-section.is-visible, .planning-section.is-visible, .contact-strip.is-visible { opacity:1; transform:translateY(0); }
 @media (prefers-reduced-motion:reduce) { .spaces-section, .experiences-section, .statement-section, .planning-section, .contact-strip { opacity:1; transform:none; transition:none; } }
 
+.statement-section {
+  min-height:0;
+  padding:34px clamp(20px,5vw,72px);
+}
+.statement-section h2 {
+  max-width:1100px;
+  font:500 clamp(18px,2.1vw,26px)/1.35 'DM Sans',Arial,sans-serif;
+  letter-spacing:0;
+}
+
 
 /* Editorial treatment for the introduction immediately after the hero. */
 .spaces-section {
